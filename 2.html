@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 02</title>
+</head>
+
+<body>
+    <script>
+        /*
+        Задание:
+        Сделайте так, чтобы класс Truck наследовался от класса Car.
+        Переопределит метод move, в классе Truck - 
+        Если в грузовик загружено менее 500 кг груза, должна срабатывать реализация метода из класса Car
+        Если в грузовик загружено более 500 кг, должно выводиться сообщение "Грузовик движется со скоростью 50 км/час."
+        */
+
+        class Car 
+        {
+            constructor(weight)
+            {
+                this.weight = weight;
+            }
+            move()
+            {
+                console.log(`реализация метода из класса Car.`);
+            }
+            loadCargo(weight) 
+            {
+                if (weight > 1000) 
+                {
+                    console.log("Этот грузовик не может перевозить более 1000кг груза");
+                }
+
+            }
+        }
+        class Truck extends Car
+        {
+            move()
+            {
+            if(this.weight < 500)
+            {
+                super.move()
+            }
+            else
+            {
+                console.log(`Грузовик движется со скоростью 50 км/час`);
+            }
+            }
+        }
+        let v1 = new Truck(100)
+        v1.move()
+        let v2 = new Truck(600)
+        v2.move()
+    </script>
+</body>
+
+</html>
